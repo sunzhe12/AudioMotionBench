@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AudioMotionBench · Evaluating Auditory Motion Perception in Audio LLMs</title>
+  <meta name="description" content="Can audio-language models follow a moving sound? Explore 56 trajectories in stereo, listen to examples and download the AudioMotionBench evaluation set.">
+  <meta name="citation_title" content="AudioMotionBench: Evaluating Auditory Motion Perception in Audio LLMs">
+  <meta name="citation_author" content="Sun, Zhe">
+  <meta name="citation_author" content="Cai, Yujun">
+  <meta name="citation_author" content="Yao, Jiayu">
+  <meta name="citation_author" content="Wang, Yiwei">
+  <meta name="citation_publication_date" content="2025/11/17">
+  <meta name="citation_arxiv_id" content="2511.13273">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2511.13273">
+  <link rel="canonical" href="https://sunzhe12.github.io/AudioMotionBench/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M6 14v4m5-9v14m5-18v22m5-16v10m5-8v6" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>AudioMotionBench</a>
+      <div><a href="#examples">Examples</a><a href="#benchmark">Benchmark</a><a href="#citation">Citation</a></div>
+      <a class="paper" href="https://arxiv.org/abs/2511.13273">arXiv <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Audio<span>Motion</span>Bench</h1>
+        <p class="subtitle">Evaluating Auditory Motion Perception in Audio LLMs</p>
+        <p class="authors"><a href="https://github.com/sunzhe12">Zhe Sun</a><sup>1</sup> &nbsp; Yujun Cai<sup>2</sup> &nbsp; Jiayu Yao<sup>3</sup> &nbsp; Yiwei Wang<sup>4</sup></p>
+        <p class="affiliations"><span><sup>1</sup> Wuhan University</span><span><sup>2</sup> University of Queensland</span><span><sup>3</sup> University of Chinese Academy of Sciences</span><span><sup>4</sup> University of California, Merced</span></p>
+        <div class="links">
+          <a href="https://arxiv.org/pdf/2511.13273"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>Paper PDF</a>
+          <a class="primary" href="https://github.com/sunzhe12/AudioMotionBench/releases/download/v1.0/AudioMotionBench-v1.0.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download data <small>557 MB</small></a>
+          <a href="https://github.com/sunzhe12/AudioMotionBench">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="version"><a href="https://github.com/sunzhe12/AudioMotionBench/releases/tag/v1.0">v1.0 · Reconstructed benchmark</a></p>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="examples">
+        <h2>Can you hear where the sound moves?</h2>
+        <p class="lead">Listen with headphones. Each example follows a single sound source in a quiet scene.</p>
+        <div class="samples">
+          <article>
+            <div class="caption"><strong>SCT</strong> <span>6 seconds</span></div>
+            <h3>Spatial consistency</h3>
+            <p>The pitch stays fixed while the source moves at a constant speed.</p>
+            <audio controls preload="metadata" aria-label="Spatial consistency example" src="audio/b0593ea32364a372c680ca7c.wav"></audio>
+            <details><summary>Which way did it move?</summary><p>From left to right. The left ear hears the source first, then the right ear takes the lead.</p></details>
+          </article>
+          <article>
+            <div class="caption"><strong>SDT</strong> <span>6 seconds</span></div>
+            <h3>Spectral disentanglement</h3>
+            <p>The notes change as the source moves. Try to follow the path through the melody.</p>
+            <audio controls preload="metadata" aria-label="Spectral disentanglement example" src="audio/617e64ff62d1cd4219b02a98.wav"></audio>
+            <details><summary>Did it stay in front of you?</summary><p>Yes. The source crosses from front-left to front-right.</p></details>
+          </article>
+          <article>
+            <div class="caption"><strong>TAT</strong> <span>3 seconds</span></div>
+            <h3>Temporal adaptation</h3>
+            <p>The pitch stays fixed. The source covers its path in half the usual time.</p>
+            <audio controls preload="metadata" aria-label="Temporal adaptation example" src="audio/fe7e21de1b41cbdab5af5b97.wav"></audio>
+            <details><summary>Did it start on your left?</summary><p>No. It moves from back-right to front-left, passing through the center.</p></details>
+          </article>
+        </div>
+      </section>
+      <section id="benchmark">
+        <h2>The benchmark</h2>
+        <p>AudioMotionBench tests whether audio-language models can tell where a sound starts and ends. A simulated listener faces forward at the center of a six-meter square. Connecting each of eight positions to every other position gives 56 directed paths.</p>
+        <dl><div><dt>56</dt><dd>Motion paths</dd></div><div><dt>672</dt><dd>Binaural clips</dd></div><div><dt>2,016</dt><dd>Question–audio pairs</dd></div><div><dt>56 min</dt><dd>Total audio</dd></div></dl>
+        <p>Each path appears in three tasks, with clean audio and three noise levels (35, 25 and 15 dB SNR). For each clip, models select one of four paths and verify two statements about the motion.</p>
+        <p>In the <a href="https://arxiv.org/html/2511.13273v2#S4">paper’s experiments</a>, the four models scored close to chance on clean audio, around 25% on four-choice questions and 50% on true/false questions.</p>
+        <aside><strong>About this release.</strong> The v1.0 recordings and questions were reconstructed from the published protocol and surviving task definitions. Individual samples may differ from those used in the paper. <a href="https://github.com/sunzhe12/AudioMotionBench#readme">Read the dataset guide ↗</a></aside>
+      </section>
+      <section id="citation">
+        <div class="heading"><h2>Citation</h2><a href="CITATION.bib" download>Download BibTeX ↓</a></div>
+        <pre><code>@article{sun2025audiomotionbench,
+  title   = {{AudioMotionBench}: Evaluating Auditory Motion Perception in Audio {LLMs}},
+  author  = {Sun, Zhe and Cai, Yujun and Yao, Jiayu and Wang, Yiwei},
+  journal = {arXiv preprint arXiv:2511.13273},
+  year    = {2025},
+  doi     = {10.48550/arXiv.2511.13273},
+  url     = {https://arxiv.org/abs/2511.13273}
+}</code></pre>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>AudioMotionBench</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
